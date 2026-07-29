@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Galeria digital Art.Barrantes. Obra original de Lorena Barrantes Elizondo en una experiencia editorial premium.">
+  <meta property="og:title" content="Art.Barrantes Gallery">
+  <meta property="og:description" content="Obra original, pintura contemporanea y coleccion curada de Art.Barrantes.">
+  <meta property="og:image" content="imgs/mainBackgroundImg2.jpg">
+  <meta property="og:site_name" content="Art.Barrantes Gallery">
+  <meta property="og:type" content="website">
+  <link rel="preload" as="image" href="imgs/mainBackgroundImg2.jpg">
+  <link rel="stylesheet" href="necolas.github.io_normalize.css_8.0.1_normalize.css">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="imgs/paint-splash.png" type="image/x-icon">
+  <title>Art.Barrantes Gallery</title>
+</head>
+<body data-page="home">
+  <header class="site-header" data-header>
+    <a class="brand-mark" href="index.html" aria-label="Art.Barrantes inicio">
+      <span class="brand-mark__symbol">AB</span>
+      <span class="brand-mark__text">Art.Barrantes</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Navegacion principal">
+      <a href="index.html#exposicion">Exposicion</a>
+      <a href="selectedCategory.html?slug=pinturas&name=Pinturas">Galeria</a>
+      <a href="index.html#artista">Artista</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+
+    <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <aside class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="index.html#exposicion">Exposicion</a>
+    <a href="selectedCategory.html?slug=pinturas&name=Pinturas">Galeria</a>
+    <a href="index.html#artista">Artista</a>
+    <a href="index.html#contacto">Contacto</a>
+  </aside>
+
+  <main>
+    <section class="home-hero" id="exposicion" aria-labelledby="heroTitle">
+      <div class="home-hero__media">
+        <img src="imgs/mainBackgroundImg2.jpg" alt="Obra destacada de Art.Barrantes" fetchpriority="high" decoding="async">
+      </div>
+      <div class="home-hero__content reveal">
+        <p class="kicker">Galeria contemporanea / Costa Rica</p>
+        <h1 id="heroTitle">Arte original para mirar despacio.</h1>
+        <p>Una exposicion digital de Lorena Barrantes Elizondo: pintura original, gesto expresivo y piezas con presencia curatorial.</p>
+        <div class="hero-actions">
+          <a class="button button--light" href="selectedCategory.html?slug=pinturas&name=Pinturas">Explorar obras</a>
+          <a class="text-link text-link--light" href="#coleccion">Ver seleccion</a>
+        </div>
+      </div>
+      <div class="home-hero__caption" aria-label="Informacion de exposicion">
+        <span>01</span>
+        <strong>Seleccion curatorial</strong>
+        <p>5 obras originales disponibles.</p>
+      </div>
+    </section>
+
+    <section class="exhibition-strip" aria-label="Resumen curatorial">
+      <p class="kicker">Exposicion actual</p>
+      <h2>Una coleccion breve, intensa y construida alrededor de la presencia visual.</h2>
+      <p>La pagina se lee como una sala: pocas piezas, mucho aire y una navegacion pensada para descubrir sin ruido.</p>
+    </section>
+
+    <section class="featured-layout" id="coleccion" aria-labelledby="featuredTitle">
+      <div class="section-intro section-intro--sticky">
+        <p class="kicker">Obras destacadas</p>
+        <h2 id="featuredTitle">La galeria como recorrido, no como tienda.</h2>
+        <p>Las piezas principales se presentan con ritmo editorial, variacion de escala y metadata sobria.</p>
+        <a class="button button--dark" href="selectedCategory.html?slug=pinturas&name=Pinturas">Abrir galeria completa</a>
+      </div>
+      <div class="featured-grid" id="featuredGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="artist-section" id="artista" aria-labelledby="artistTitle">
+      <div class="artist-section__image reveal">
+        <img src="imgs/Batman.jpg" alt="Detalle visual de obra Art.Barrantes" loading="lazy" decoding="async">
+      </div>
+      <div class="artist-section__copy reveal">
+        <p class="kicker">Artista</p>
+        <h2 id="artistTitle">Lorena Barrantes Elizondo</h2>
+        <p>Artista visual costarricense con obra original en pintura, grabado y escultura. Su trabajo busca una conexion directa entre emocion, simbolo y composicion.</p>
+        <dl class="artist-facts">
+          <div><dt>Nacionalidad</dt><dd>Costa Rica</dd></div>
+          <div><dt>Obras en galeria</dt><dd>5 piezas</dd></div>
+          <div><dt>Formato</dt><dd>Original disponible</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="contact-band" id="contacto" aria-labelledby="contactTitle">
+      <p class="kicker">Contacto directo</p>
+      <h2 id="contactTitle">Consulta disponibilidad, entrega o encargos especiales.</h2>
+      <div class="contact-band__actions">
+        <a class="button button--dark" href="https://wa.me/50671114097" target="_blank" rel="noreferrer">WhatsApp</a>
+        <a class="text-link" href="mailto:lore_b36@hotmail.com">lore_b36@hotmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <a class="brand-mark" href="index.html" aria-label="Art.Barrantes inicio">
+        <span class="brand-mark__symbol">AB</span>
+        <span class="brand-mark__text">Art.Barrantes</span>
+      </a>
+      <p>Galeria digital de obra original por Lorena Barrantes Elizondo.</p>
+    </div>
+    <nav aria-label="Redes y contacto">
+      <a href="https://www.instagram.com/art.barrantes.lorena?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noreferrer">Instagram</a>
+      <a href="https://www.facebook.com/lorenArtista" target="_blank" rel="noreferrer">Facebook</a>
+      <a href="https://www.tiktok.com/@art.barrantes.lorena?is_from_webapp=1&sender_device=pc" target="_blank" rel="noreferrer">TikTok</a>
+      <a href="https://wa.me/50671114097" target="_blank" rel="noreferrer">WhatsApp</a>
+    </nav>
+  </footer>
+
+  <script src="artworks-data.js" defer></script>
+  <script src="nav-bar.js" defer></script>
+  <script src="sticky-nav.js" defer></script>
+  <script src="data-home.js" defer></script>
+</body>
+</html>

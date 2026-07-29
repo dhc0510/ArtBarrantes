@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ficha museografica de obra original Art.Barrantes.">
+  <meta property="og:title" content="Art.Barrantes - Obra">
+  <meta property="og:description" content="Obra original de Lorena Barrantes Elizondo.">
+  <meta property="og:image" content="imgs/Anastasia.jpg">
+  <link rel="stylesheet" href="necolas.github.io_normalize.css_8.0.1_normalize.css">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="imgs/paint-splash.png" type="image/x-icon">
+  <title>Art.Barrantes - Obra</title>
+</head>
+<body data-page="detail">
+  <header class="site-header site-header--solid" data-header>
+    <a class="brand-mark" href="index.html" aria-label="Art.Barrantes inicio">
+      <span class="brand-mark__symbol">AB</span>
+      <span class="brand-mark__text">Art.Barrantes</span>
+    </a>
+    <nav class="site-nav" aria-label="Navegacion principal">
+      <a href="index.html#exposicion">Exposicion</a>
+      <a href="selectedCategory.html?slug=pinturas&name=Pinturas">Galeria</a>
+      <a href="index.html#artista">Artista</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <aside class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="index.html#exposicion">Exposicion</a>
+    <a href="selectedCategory.html?slug=pinturas&name=Pinturas">Galeria</a>
+    <a href="index.html#artista">Artista</a>
+    <a href="index.html#contacto">Contacto</a>
+  </aside>
+
+  <main>
+    <article class="artwork-detail" aria-labelledby="product-name">
+      <nav class="breadcrumb" aria-label="Ruta de navegacion">
+        <a href="index.html">Inicio</a>
+        <span>/</span>
+        <a href="selectedCategory.html?slug=pinturas&name=Pinturas">Galeria</a>
+      </nav>
+
+      <section class="detail-hero">
+        <div class="detail-hero__image">
+          <button class="zoom-trigger" type="button" data-lightbox-open aria-label="Ampliar imagen">
+            <img id="product-image" src="imgs/Anastasia.jpg" alt="Obra" fetchpriority="high" decoding="async">
+            <span>Ampliar</span>
+          </button>
+        </div>
+
+        <div class="detail-hero__info">
+          <p class="kicker" id="product-category">Pinturas</p>
+          <h1 id="product-name">Obra</h1>
+          <p class="detail-description" id="product-description">Obra original de la coleccion Art.Barrantes.</p>
+
+          <dl class="museum-list">
+            <div><dt>Artista</dt><dd id="product-artist">Lorena Barrantes Elizondo</dd></div>
+            <div><dt>Anio</dt><dd id="product-year">2025</dd></div>
+            <div><dt>Tecnica</dt><dd id="product-technique">Pintura original</dd></div>
+            <div><dt>Dimensiones</dt><dd id="product-dimensions">20x30</dd></div>
+            <div><dt>Coleccion</dt><dd id="product-collection">Coleccion Art.Barrantes</dd></div>
+            <div><dt>Disponibilidad</dt><dd id="product-availability">Disponible</dd></div>
+            <div><dt>Precio</dt><dd id="product-price">$0</dd></div>
+          </dl>
+
+          <div class="purchase-panel">
+            <label class="quantity-field">
+              <span>Cantidad</span>
+              <input type="range" value="1" min="1" max="10" step="1" oninput="updateQuantity(this.value)">
+              <strong id="quantity-value">1</strong>
+            </label>
+            <a id="whatsapp-link" target="_blank" rel="noreferrer" class="button button--dark button--full">Consultar disponibilidad</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="related-section" aria-labelledby="relatedTitle">
+        <div class="section-intro">
+          <p class="kicker">Obras relacionadas</p>
+          <h2 id="relatedTitle">Continua el recorrido.</h2>
+        </div>
+        <div class="related-grid" id="relatedGrid"></div>
+      </section>
+    </article>
+  </main>
+
+  <div class="lightbox" id="artworkLightbox" aria-hidden="true" role="dialog" aria-label="Imagen ampliada">
+    <button class="lightbox__close" type="button" data-lightbox-close aria-label="Cerrar imagen ampliada">Cerrar</button>
+    <img id="lightboxImage" src="imgs/Anastasia.jpg" alt="Obra ampliada">
+  </div>
+
+  <footer class="site-footer">
+    <div>
+      <a class="brand-mark" href="index.html" aria-label="Art.Barrantes inicio">
+        <span class="brand-mark__symbol">AB</span>
+        <span class="brand-mark__text">Art.Barrantes</span>
+      </a>
+      <p>Ficha museografica de obra original.</p>
+    </div>
+    <nav aria-label="Navegacion secundaria">
+      <a href="selectedCategory.html?slug=pinturas&name=Pinturas">Volver a galeria</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+  </footer>
+
+  <script src="artworks-data.js" defer></script>
+  <script src="nav-bar.js" defer></script>
+  <script src="sticky-nav.js" defer></script>
+  <script src="data-selectedProduct.js" defer></script>
+</body>
+</html>

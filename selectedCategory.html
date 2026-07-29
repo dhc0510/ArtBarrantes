@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explora la galeria de pinturas originales Art.Barrantes con filtros y busqueda.">
+  <meta property="og:title" content="Art.Barrantes - Galeria">
+  <meta property="og:description" content="Obra original por Lorena Barrantes Elizondo.">
+  <meta property="og:image" content="imgs/mainBackgroundImg2.jpg">
+  <link rel="stylesheet" href="necolas.github.io_normalize.css_8.0.1_normalize.css">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="imgs/paint-splash.png" type="image/x-icon">
+  <title>Art.Barrantes - Galeria</title>
+</head>
+<body data-page="gallery">
+  <header class="site-header site-header--solid" data-header>
+    <a class="brand-mark" href="index.html" aria-label="Art.Barrantes inicio">
+      <span class="brand-mark__symbol">AB</span>
+      <span class="brand-mark__text">Art.Barrantes</span>
+    </a>
+    <nav class="site-nav" aria-label="Navegacion principal">
+      <a href="index.html#exposicion">Exposicion</a>
+      <a href="selectedCategory.html?slug=pinturas&name=Pinturas" aria-current="page">Galeria</a>
+      <a href="index.html#artista">Artista</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <aside class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="index.html#exposicion">Exposicion</a>
+    <a href="selectedCategory.html?slug=pinturas&name=Pinturas">Galeria</a>
+    <a href="index.html#artista">Artista</a>
+    <a href="index.html#contacto">Contacto</a>
+  </aside>
+
+  <main>
+    <section class="gallery-hero" aria-labelledby="catTitle">
+      <p class="kicker">Archivo curatorial</p>
+      <h1 id="catTitle">Pinturas</h1>
+      <p>Explora por busqueda, tecnica, estilo, orientacion, disponibilidad y precio. La grilla mantiene un ritmo de sala, con imagen dominante y metadata minima.</p>
+    </section>
+
+    <section class="gallery-shell" aria-label="Exploracion de obras">
+      <button class="filter-drawer-button" type="button" data-filter-toggle>Filtros</button>
+
+      <aside class="filter-panel" id="filterPanel">
+        <div class="filter-panel__header">
+          <p class="kicker">Refinar</p>
+          <button type="button" class="filter-panel__close" data-filter-close aria-label="Cerrar filtros">Cerrar</button>
+        </div>
+
+        <label class="field">
+          <span>Buscar</span>
+          <input id="gallerySearch" type="search" placeholder="Titulo, estilo, tecnica..." autocomplete="off">
+        </label>
+
+        <label class="field">
+          <span>Ordenar</span>
+          <select id="gallerySort">
+            <option value="curated">Orden curatorial</option>
+            <option value="az">Titulo A-Z</option>
+            <option value="priceHigh">Precio mayor</option>
+            <option value="priceLow">Precio menor</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Tecnica</span>
+          <select id="techniqueFilter">
+            <option value="">Todas</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Estilo</span>
+          <select id="styleFilter">
+            <option value="">Todos</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Orientacion</span>
+          <select id="orientationFilter">
+            <option value="">Todas</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Disponibilidad</span>
+          <select id="availabilityFilter">
+            <option value="">Todas</option>
+          </select>
+        </label>
+
+        <button class="button button--dark button--full" type="button" id="clearFilters">Limpiar filtros</button>
+      </aside>
+
+      <div class="gallery-content">
+        <div class="gallery-status-row">
+          <span id="galleryCount">5 obras</span>
+          <div class="active-filters" id="activeFilters" aria-live="polite"></div>
+        </div>
+        <ul id="catProducts" class="gallery-grid" aria-live="polite"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <a class="brand-mark" href="index.html" aria-label="Art.Barrantes inicio">
+        <span class="brand-mark__symbol">AB</span>
+        <span class="brand-mark__text">Art.Barrantes</span>
+      </a>
+      <p>Seleccion de obra original disponible.</p>
+    </div>
+    <nav aria-label="Navegacion secundaria">
+      <a href="index.html">Inicio</a>
+      <a href="index.html#artista">Artista</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+  </footer>
+
+  <script src="artworks-data.js" defer></script>
+  <script src="nav-bar.js" defer></script>
+  <script src="sticky-nav.js" defer></script>
+  <script src="data-category.js" defer></script>
+</body>
+</html>
