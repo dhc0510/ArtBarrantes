@@ -44,9 +44,66 @@ function setText(id, value) {
   if (el) el.textContent = value;
 }
 
+function setMeta(selector, value) {
+  const el = document.head.querySelector(selector);
+  if (!el) return;
+  if (el.tagName === "LINK") {
+    el.setAttribute("href", value);
+  } else {
+    el.setAttribute("content", value);
+  }
+}
+
+function updateDocumentMetadata(product, price) {
+  const siteUrl = "https://art-barrantes.vercel.app";
+  const productUrl = `${siteUrl}/selectedProduct.html?slug=${encodeURIComponent(product.slug)}`;
+  const imageUrl = `${siteUrl}/${product.main_image_url}`;
+  const title = `${product.title} | Art.Barrantes`;
+  const description = `${product.description} ${product.technique}, ${product.dimensions}. Precio: ${price}.`;
+
+  document.title = title;
+  setMeta('meta[name="description"]', description);
+  setMeta('link[rel="canonical"]', productUrl);
+  setMeta('meta[property="og:title"]', title);
+  setMeta('meta[property="og:description"]', description);
+  setMeta('meta[property="og:url"]', productUrl);
+  setMeta('meta[property="og:image"]', imageUrl);
+  setMeta('meta[property="og:image:secure_url"]', imageUrl);
+  setMeta('meta[property="og:image:alt"]', product.title);
+  setMeta('meta[name="twitter:title"]', title);
+  setMeta('meta[name="twitter:description"]', description);
+  setMeta('meta[name="twitter:image"]', imageUrl);
+  setMeta('meta[name="twitter:image:alt"]', product.title);
+
+  const structuredData = document.getElementById("productStructuredData");
+  if (structuredData) {
+    structuredData.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "VisualArtwork",
+      name: product.title,
+      description,
+      creator: {
+        "@type": "Person",
+        name: product.artist
+      },
+      artMedium: product.technique,
+      artworkSurface: product.collection,
+      width: product.dimensions,
+      image: imageUrl,
+      url: productUrl,
+      offers: {
+        "@type": "Offer",
+        price: product.price_amount,
+        priceCurrency: product.price_currency,
+        availability: "https://schema.org/InStock"
+      }
+    });
+  }
+}
+
 function fillProduct(product) {
   const price = money(product.price_amount, product.price_currency);
-  document.title = `${product.title} - Art.Barrantes`;
+  updateDocumentMetadata(product, price);
   setText("product-name", product.title);
   setText("product-category", product.category_name);
   setText("product-description", product.description);
