@@ -32,6 +32,10 @@ function uniqueValues(key) {
   return [...new Set(ARTBARRANTES_PRODUCTS.map((product) => product[key]).filter(Boolean))].sort();
 }
 
+function sortablePrice(product, fallback) {
+  return product.price_amount == null || product.price_amount === "" ? fallback : Number(product.price_amount);
+}
+
 function fillSelect(selectId, key) {
   const select = document.getElementById(selectId);
   if (!select) return;
@@ -126,8 +130,8 @@ function applyGalleryControls() {
 
   rows = [...rows].sort((a, b) => {
     if (state.sort === "az") return a.title.localeCompare(b.title, "es");
-    if (state.sort === "priceHigh") return Number(b.price_amount) - Number(a.price_amount);
-    if (state.sort === "priceLow") return Number(a.price_amount) - Number(b.price_amount);
+    if (state.sort === "priceHigh") return sortablePrice(b, -Infinity) - sortablePrice(a, -Infinity);
+    if (state.sort === "priceLow") return sortablePrice(a, Infinity) - sortablePrice(b, Infinity);
     return Number(a.id) - Number(b.id);
   });
 

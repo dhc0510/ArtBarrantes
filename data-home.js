@@ -71,7 +71,7 @@ function revealCards() {
 function renderFeaturedGrid() {
   const grid = document.getElementById("featuredGrid");
   if (!grid) return;
-  const products = ARTBARRANTES_PRODUCTS;
+  const products = ARTBARRANTES_PRODUCTS.filter((product) => product.featured).slice(0, 12);
   grid.innerHTML = products.map(createArtworkCard).join("");
 
   grid.addEventListener("click", (event) => {

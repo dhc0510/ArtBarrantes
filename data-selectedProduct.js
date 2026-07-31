@@ -77,7 +77,7 @@ function updateDocumentMetadata(product, price) {
 
   const structuredData = document.getElementById("productStructuredData");
   if (structuredData) {
-    structuredData.textContent = JSON.stringify({
+    const artworkData = {
       "@context": "https://schema.org",
       "@type": "VisualArtwork",
       name: product.title,
@@ -90,14 +90,19 @@ function updateDocumentMetadata(product, price) {
       artworkSurface: product.collection,
       width: product.dimensions,
       image: imageUrl,
-      url: productUrl,
-      offers: {
+      url: productUrl
+    };
+
+    if (product.price_amount != null && product.price_amount !== "") {
+      artworkData.offers = {
         "@type": "Offer",
         price: product.price_amount,
         priceCurrency: product.price_currency,
         availability: "https://schema.org/InStock"
-      }
-    });
+      };
+    }
+
+    structuredData.textContent = JSON.stringify(artworkData);
   }
 }
 
