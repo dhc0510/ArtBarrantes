@@ -65,6 +65,7 @@ const AB = (() => {
   }
 
   function setup() {
+    document.querySelector("[data-anio]").textContent = new Date().getFullYear();
     drawer = document.createElement("dialog");
     drawer.className = "sel";
     drawer.setAttribute("aria-labelledby", "selTitle");

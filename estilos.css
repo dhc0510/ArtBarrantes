@@ -170,6 +170,7 @@ html:not(.js) .opening__still, .is-plain .opening__still { display: block; posit
 .foot .mark { margin: 0; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .foot nav a { padding-block: 12px; }
+.foot small { flex-basis: 100%; font-size: 15px; color: #cfccc8; }
 
 /* Galería */
 .gal-head { padding: clamp(40px, 6vw, 88px) var(--gutter) 36px; display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px 60px; align-items: end; }
