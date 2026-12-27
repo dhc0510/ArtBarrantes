@@ -4,7 +4,7 @@ Página estática de la obra gráfica de Lorena Barrantes Elizondo. No usa servi
 
 - `artworks-data.js`: título, medidas, precio, año y estado de cada obra. Es el único archivo que se edita para cambiar el catálogo.
 - `index.html`, `selectedCategory.html` (galería) y `selectedProduct.html` (ficha). Conservan los nombres de la versión anterior para no romper enlaces.
-- `estilos.css`, `sitio.js` (común), `entrada.js` (entrada animada: el avión rojo talla la primera obra), `talla.js` (efecto de tallado), `inicio.js`, `galeria.js`, `obra.js`.
+- `estilos.css`, `sitio.js` (común), `entrada.js` (entrada: el avión rojo talla la primera obra y al bajar se abre una sala 3D), `talla.js` (efecto de tallado), `inicio.js`, `galeria.js`, `obra.js`.
 
 ## Verla en la compu
 
@@ -19,6 +19,8 @@ Abrir `index.html` con doble clic, o `node herramientas/servidor-local.cjs` y en
 ## Entrada animada
 
 `entrada.js` usa WebGL del propio navegador, sin librerías ni servidor. Si no está disponible, si se abre con doble clic o si la persona pidió menos movimiento, se muestra la obra quieta. Las capas de `imgs/entrada/` se regeneran con `node herramientas/preparar-entrada.cjs [ruta de sharp]`. Versiones anteriores: etiquetas `propuesta-1` y `entrada-con-recorrido`.
+
+La sala usa las medidas de `artworks-data.js`. Las obras que cuelgan y su lugar en la pared están en `HANG`, en `entrada.js`: una para pantallas altas y otra para anchas.
 
 ## Filtros de la galería
 

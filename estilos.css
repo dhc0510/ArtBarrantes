@@ -66,11 +66,24 @@ p { text-wrap: pretty; }
 .home .head:not(.is-solid) { background: var(--ink); color: #fff; }
 
 /* Entrada animada */
-.opening { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--ink); }
+.opening { height: 240vh; height: 240lvh; background: var(--ink); }
+.opening__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; --spare: calc(100lvh - 100svh); }
+.opening__spots { position: absolute; inset: 0; }
+.opening__spots a { position: absolute; left: 0; top: 0; color: #fff; -webkit-tap-highlight-color: #ffffff40; }
+.opening__spots span { position: absolute; left: 50%; bottom: 10px; translate: -50% 0; width: max-content; max-width: 220px; padding: 6px 12px; background: var(--ink); font: 700 18px/1.15 var(--display); text-align: center; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.opening__spots small { display: block; margin-top: 3px; font: 500 15px/1.2 var(--text); color: #cfccc8; }
+.opening__spots a:is(:hover, :focus-visible) { z-index: 1; }
+.opening__spots a:is(:hover, :focus-visible) span { opacity: 1; }
+@media (hover: none) { .opening__spots a:hover:not(:focus-visible) span { opacity: 0; } }
+.opening__room { position: absolute; inset: auto var(--gutter) calc(clamp(18px, 3.4vh, 44px) + var(--spare)); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px clamp(20px, 3vw, 56px); align-items: baseline; opacity: 0; transform: translateY(18px); transition: opacity .35s, transform .6s var(--ease); pointer-events: none; }
+.opening__room.is-on { opacity: 1; transform: none; }
+.opening__room.is-on a { pointer-events: auto; }
+.opening__room h2 { font-size: clamp(28px, 3vw, 54px); }
+.opening__room p { color: #d8d5d1; }
 .opening canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .opening__still { display: none; }
-.opening__copy { position: absolute; left: var(--gutter); bottom: clamp(36px, 6vw, 84px); width: 40vw; }
-.opening h1 { font-size: clamp(54px, 8.1vw, 146px); font-weight: 900; line-height: .86; letter-spacing: -.035em; margin-left: -.04em; white-space: nowrap; }
+.opening__copy { position: absolute; left: var(--gutter); bottom: calc(clamp(36px, 6vw, 84px) + var(--spare)); width: 40vw; }
+.opening h1 { font-size: clamp(54px, 8.1vw, max(146px, 15vh)); font-weight: 900; line-height: .86; letter-spacing: -.035em; margin-left: -.04em; white-space: nowrap; }
 .opening .lead { max-width: 25em; margin: 26px 0 30px; color: #e4e2df; }
 .hero__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
 .js .opening:not(.is-plain) .opening__copy > * { opacity: 0; transform: translateY(34px); }
@@ -78,8 +91,9 @@ p { text-wrap: pretty; }
 .js .opening.is-open .opening__copy > .lead { transition-delay: 1.35s; }
 .js .opening.is-open .opening__copy > .hero__acts { transition-delay: 1.55s; }
 /* Sin WebGL, sin JavaScript o con movimiento reducido: la obra quieta. */
+html:not(.js) .opening, .opening.is-plain, html:not(.js) .opening__stage, .is-plain .opening__stage { height: 100vh; height: 100svh; --spare: 0px; }
 html:not(.js) .opening__still, .is-plain .opening__still { display: block; position: absolute; top: 72px; right: 0; width: 54vw; height: calc(100% - 72px); object-fit: cover; object-position: 50% 14%; }
-.is-plain canvas { display: none; }
+.is-plain canvas, html:not(.js) .opening__room, .is-plain .opening__room { display: none; }
 
 .carve { position: relative; overflow: hidden; background: var(--ink); }
 .carve img, .carve canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -279,7 +293,8 @@ dialog::backdrop { background: #0e0d0cb8; }
   .menu-open .head { background: var(--ink) !important; color: #fff; transform: none; }
   .menu-open .nav { position: fixed; inset: 72px 0 0; height: calc(100dvh - 72px); display: flex; flex-direction: column; justify-content: center; gap: 0; padding: 0 var(--gutter) 60px; background: var(--ink); color: #fff; }
   .menu-open .nav a { padding: 14px 0; font: 800 44px/1.05 var(--display); }
-  .opening__copy { width: auto; right: var(--gutter); bottom: 26px; }
+  .opening__copy { width: auto; right: var(--gutter); bottom: calc(26px + var(--spare)); }
+  .opening__room { grid-template-columns: minmax(0, 1fr); }
   .opening h1 { font-size: clamp(50px, 16.6vw, 104px); }
   .opening .lead { margin: 16px 0 20px; font-size: 19px; }
   html:not(.js) .opening__still, .is-plain .opening__still { width: 100%; height: 52%; }
@@ -317,10 +332,26 @@ dialog::backdrop { background: #0e0d0cb8; }
   .opening .lead { margin: 12px 0 14px; font-size: 17px; line-height: 1.35; }
 }
 @media (max-height: 520px) and (orientation: landscape) {
-  .opening__copy { width: 33vw; right: auto; bottom: 22px; }
+  .opening__copy { width: 33vw; right: auto; bottom: calc(22px + var(--spare)); }
+  .opening__room { bottom: calc(12px + var(--spare)); } .opening__room h2 { font-size: 24px; } .opening__room p { font-size: 16px; }
   .opening h1 { font-size: min(6.4vw, 15vh); }
   .opening .hero__acts { flex-wrap: nowrap; gap: 16px; white-space: nowrap; }
   .opening .btn { min-height: 46px; padding: 8px 16px; }
   .opening .lead { margin: 12px 0 14px; font-size: 16px; line-height: 1.35; }
   html:not(.js) .opening__still, .is-plain .opening__still { width: 54vw; height: calc(100% - 72px); }
+}
+@media (max-width: 700px) and (max-height: 520px) and (orientation: landscape) { .opening .hero__acts .link { display: none; } }
+@media (max-width: 860px) and (max-height: 520px) and (orientation: portrait) {
+  .opening .lead, .opening__room p { display: none; }
+  .opening h1 { margin-bottom: 14px; font-size: min(46px, 14.5vw); }
+  .opening__room h2 { font-size: 24px; }
+  .opening .btn { min-height: 46px; padding: 8px 16px; }
+}
+@media (max-width: 300px) { .mark { font-size: 18px; } .mark img { display: none; } }
+@media (max-width: 300px) and (max-height: 420px) { .opening .hero__acts .link { display: none; } }
+/* Monitores muy grandes: el texto de la entrada crece con la pantalla. */
+@media (min-width: 2200px) and (min-height: 1200px) {
+  .opening .lead, .opening__room p, .opening .btn, .opening .link { font-size: 2.1vh; }
+  .opening .btn { padding: 1.5vh 3vh; }
+  .opening__room h2 { font-size: 4.4vh; }
 }
