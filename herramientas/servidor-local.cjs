@@ -1,5 +1,5 @@
 // Vista local de la página. Uso: node herramientas/servidor-local.cjs [puerto] [dirección]
-// Para verla en el celular, indicar la dirección wifi de la compu, por ejemplo 192.168.1.11.
+// Para verla en el celular, indicar la dirección wifi de la compu, por ejemplo 192.168.0.10.
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
