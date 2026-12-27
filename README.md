@@ -19,3 +19,7 @@ Abrir `index.html` con doble clic, o `node herramientas/servidor-local.cjs` y en
 ## Entrada animada
 
 `entrada.js` usa WebGL del propio navegador, sin librerías ni servidor. Si no está disponible, si se abre con doble clic o si la persona pidió menos movimiento, se muestra la obra quieta. Las capas de `imgs/entrada/` se regeneran con `node herramientas/preparar-entrada.cjs [ruta de sharp]`. La versión anterior quedó en la etiqueta `propuesta-1`.
+
+## Filtros de la galería
+
+Salen solos de `artworks-data.js`: técnica, edición, tamaño, formato, precio, año y disponibilidad. Una obra nueva aparece en ellos sin tocar código. Los rangos de precio están en `PRICES`, en `galeria.js`. El ancho y el alto se deducen de la medida y de la forma de la foto.

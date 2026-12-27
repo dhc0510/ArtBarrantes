@@ -44,16 +44,19 @@
       <h1>Memorias de la niñez</h1>
       <p>Obra gráfica original de Lorena Barrantes Elizondo. Guarde las que le gusten y consúltelas juntas por WhatsApp.</p>
     </div>
-    <div class="tools" role="group" aria-label="Filtrar y ordenar">
-      <div class="chips" id="chips"></div>
-      <label class="field">Formato <select id="formato"><option value="">Todos</option></select></label>
-      <label class="field">Orden <select id="orden"><option value="">De la serie</option><option value="recientes">Más recientes</option><option value="az">Título A-Z</option><option value="menor">Menor precio</option><option value="mayor">Mayor precio</option></select></label>
-      <label class="field">Buscar <input id="buscar" type="search" autocomplete="off"></label>
-    </div>
-    <section class="gal" aria-label="Obras">
+    <form class="search" id="buscador" role="search">
+      <label for="buscar">Buscar por título, técnica, año o medida</label>
+      <div><input id="buscar" type="search" autocomplete="off" enterkeyhint="search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13M15.2 15.2 21 21"/></svg></div>
+    </form>
+    <div class="tools" id="barra" role="group" aria-label="Filtrar y ordenar">
+      <button class="btn tools__open" id="abrirFiltros" type="button" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9M15 4v6M9 14v6"/></svg>Filtrar <b id="cuantos"></b></button>
       <p class="count" id="count" aria-live="polite"></p>
+      <label class="field"><span>Orden</span> <select id="orden"><option value="">De la serie</option><option value="recientes">Más recientes</option><option value="az">Título A-Z</option><option value="menor">Menor precio</option><option value="mayor">Mayor precio</option><option value="grandes">Más grandes</option><option value="pequenas">Más pequeñas</option></select></label>
+      <div class="active" id="activos" hidden></div>
+    </div>
+    <section class="gal" id="galeria" aria-label="Obras">
       <ul class="hang" id="hang"></ul>
-      <div class="empty" id="empty" hidden><h2>Ninguna obra coincide</h2><p>Pruebe con otro título o quite los filtros.</p><button class="btn" type="button" id="reset">Quitar filtros</button></div>
+      <div class="empty" id="empty" hidden><h2>Ninguna obra coincide</h2><p>Quite algún filtro o pruebe con otra búsqueda.</p><button class="btn" type="button" id="reset">Quitar filtros</button></div>
     </section>
 
     <section class="band dark contact" id="contacto">
@@ -65,6 +68,19 @@
       </div>
     </section>
   </main>
+
+  <dialog class="sel filt" id="filtros" aria-labelledby="filtrosTitulo">
+    <header><h2 id="filtrosTitulo">Filtrar obras</h2><button class="close" type="button" data-close aria-label="Cerrar filtros"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header>
+    <form class="filt__body">
+      <div id="grupos"></div>
+      <fieldset class="facet facet--wall"><legend>Espacio en la pared</legend>
+        <p>Muestra solo las obras que caben, según la medida publicada.</p>
+        <div><label>Ancho máximo <span><input id="ancho" inputmode="numeric" autocomplete="off" maxlength="3"> cm</span></label><label>Alto máximo <span><input id="alto" inputmode="numeric" autocomplete="off" maxlength="3"> cm</span></label></div>
+      </fieldset>
+      <button type="submit" hidden></button>
+    </form>
+    <footer><button class="btn btn--line" id="limpiar" type="button">Quitar filtros</button><button class="btn" id="ver" type="button"></button></footer>
+  </dialog>
 
   <footer class="foot">
     <a class="mark" href="index.html"><img src="imgs/marca.webp" width="34" height="48" alt="">Art.Barrantes</a>
