@@ -279,6 +279,14 @@
   /* Sala */
   const cache = new Map();
   let hang, room = [], F = 1, end, full = false;
+  // Enlace invisible que acompaña a cada obra colgada.
+  const linkTo = (work) => {
+    const link = document.createElement("a");
+    link.href = AB.href(work);
+    link.innerHTML = `<span>${AB.esc(work.title)}<small>${AB.esc(work.dimensions)}</small></span>`;
+    return link;
+  };
+  const first = { x: 0, y: 0, w: TALL * SCENE.ratio, h: TALL, link: linkTo(AB.bySlug("memorias-de-la-ninez-2017")) };
   function hangWorks() {
     const name = W / H < 0.85 ? "alta" : "ancha";
     F = (W < H ? 1.2 : 1.12) * H;
@@ -287,14 +295,11 @@
       room = Object.entries(hang.works).map(([slug, [x, y]]) => {
         const work = AB.bySlug(slug), long = Math.max(...work.dimensions.match(/\d+/g).map(Number));
         const [w, h] = work.ratio > 1 ? [long, long / work.ratio] : [long * work.ratio, long];
-        const link = document.createElement("a");
-        link.href = AB.href(work);
-        link.innerHTML = `<span>${AB.esc(work.title)}<small>${AB.esc(work.dimensions)}</small></span>`;
-        return { work, x, y, w, h, link, far: Math.hypot(x, y), lift: 0 };
+        return { work, x, y, w, h, link: linkTo(work), far: Math.hypot(x, y), lift: 0 };
       });
       const most = Math.max(...room.map((item) => item.far));
       room.forEach((item) => { item.from = 0.08 + 0.36 * (item.far / most); });
-      spots.replaceChildren(...room.map((item) => item.link));
+      spots.replaceChildren(first.link, ...room.map((item) => item.link));
       if (full) hangTextures();
     }
     // Encuadre final: las obras quedan centradas sobre el texto, en cualquier pantalla.
@@ -399,7 +404,7 @@
     const on = s > 0.86;
     if (spots.hidden === on) { spots.hidden = !on; note.classList.toggle("is-on", on); note.inert = !on; copy.inert = s > 0.1; }
     if (!on) return;
-    room.forEach(({ link, x, y, w, h }) => {
+    [first, ...room].forEach(({ link, x, y, w, h }) => {
       const at = [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([i, j]) => project(x + (i * w) / 2, y + (j * h) / 2, THICK));
       const xs = at.map((p) => p[0]), ys = at.map((p) => p[1]), l = Math.min(...xs), t = Math.min(...ys), r = Math.max(...xs), b = Math.max(...ys);
       // Solo se puede tocar lo que se ve casi completo.
