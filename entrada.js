@@ -284,9 +284,13 @@
     const link = document.createElement("a");
     link.href = AB.href(work);
     link.innerHTML = `<span>${AB.esc(work.title)}<small>${AB.esc(work.dimensions)}</small></span>`;
+    // Al apoyar el dedo la obra se adelanta; si el gesto resulta ser un desplazamiento, vuelve a su lugar.
+    link.addEventListener("pointerdown", () => link.classList.add("is-pressed"));
+    for (const type of ["pointerup", "pointercancel", "pointerleave"]) link.addEventListener(type, () => link.classList.remove("is-pressed"));
     return link;
   };
-  const first = { x: 0, y: 0, w: TALL * SCENE.ratio, h: TALL, link: linkTo(AB.bySlug("memorias-de-la-ninez-2017")) };
+  const first = { x: 0, y: 0, w: TALL * SCENE.ratio, h: TALL, link: linkTo(AB.bySlug("memorias-de-la-ninez-2017")), far: 0, lift: 0 };
+  let arrived = 0;
   function hangWorks() {
     const name = W / H < 0.85 ? "alta" : "ancha";
     F = (W < H ? 1.2 : 1.12) * H;
@@ -401,16 +405,20 @@
   }
 
   function placeLinks() {
-    const on = s > 0.86;
-    if (spots.hidden === on) { spots.hidden = !on; note.classList.toggle("is-on", on); note.inert = !on; copy.inert = s > 0.1; }
-    if (!on) return;
-    [first, ...room].forEach(({ link, x, y, w, h }) => {
+    const on = s > 0.86, open = s > 0.34;
+    if (note.inert === on) { note.classList.toggle("is-on", on); spots.classList.toggle("is-on", on); note.inert = !on; arrived = on ? time : 0; }
+    if (copy.inert !== s > 0.1) copy.inert = s > 0.1;
+    if (spots.hidden === open) spots.hidden = !open;
+    if (!open) return;
+    [first, ...room].forEach((item) => {
+      const { link, x, y, w, h } = item;
       const at = [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([i, j]) => project(x + (i * w) / 2, y + (j * h) / 2, THICK));
       const xs = at.map((p) => p[0]), ys = at.map((p) => p[1]), l = Math.min(...xs), t = Math.min(...ys), r = Math.max(...xs), b = Math.max(...ys);
-      // Solo se puede tocar lo que se ve casi completo.
-      const seen = r - Math.max(0, l) > (r - l) * 0.6 && W - l > (r - l) * 0.6 && t < H;
+      // Solo se puede tocar lo que asoma lo suficiente.
+      const seen = r - Math.max(0, l) > (r - l) * 0.25 && W - l > (r - l) * 0.25 && t < H;
       link.hidden = !seen;
-      if (seen) link.style.cssText = `transform:translate(${l.toFixed(1)}px,${t.toFixed(1)}px);width:${(r - l).toFixed(1)}px;height:${(b - t).toFixed(1)}px`;
+      const place = [l, t, r, b];
+      if (seen && !item.place?.every((v, n) => Math.abs(v - place[n]) < 0.7)) { item.place = place; link.style.cssText = `transform:translate(${l.toFixed(1)}px,${t.toFixed(1)}px);width:${(r - l).toFixed(1)}px;height:${(b - t).toFixed(1)}px`; }
     });
   }
 
@@ -441,7 +449,12 @@
       const t = cache.get(item.work.slug);
       if (t?.tex && t.ready < 1) t.ready = Math.min(1, t.ready + dt * 3);
       item.on = smooth(item.from, item.from + 0.3, s);
-      item.lift += ((item.link.matches(":hover, :focus-visible") && s > 0.86 ? 1 : 0) - item.lift) * (1 - Math.exp(-dt * 10));
+    });
+    [first, ...room].forEach((item) => {
+      // Al llegar, las obras se asoman una tras otra desde el centro: invitan a tocarlas.
+      const wave = arrived ? Math.sin(Math.PI * clamp((time - arrived - 0.25 - item.far * 0.007) / 0.7)) : 0;
+      const target = s > 0.34 && item.link.matches(".is-pressed, :hover, :focus-visible") ? 1 : wave;
+      item.lift += (target - item.lift) * (1 - Math.exp(-dt * 12));
     });
 
     gl.bindVertexArray(cube);
@@ -453,7 +466,7 @@
       if (floorSeen) {
         setView(wall, mirror);
         gl.uniform4fv(wall.at.works, [0, 0, TALL * SCENE.ratio, TALL, ...room.flatMap(({ x, y, w, h }) => [x, y, w, h])]);
-        gl.uniform1fv(wall.at.lit, [shown, ...room.map(({ on, lift }) => on * (1 + lift * 0.5))]);
+        gl.uniform1fv(wall.at.lit, [shown * (1 + first.lift * 0.5), ...room.map(({ on, lift }) => on * (1 + lift * 0.5))]);
         gl.uniform1i(wall.at.count, room.length + 1);
         if (!mirror) {
           gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -470,7 +483,7 @@
           if (shown <= 0) continue;
           gl.bindTexture(gl.TEXTURE_2D, t?.tex || tex);
           gl.uniform1f(canvasP.at.on, item.on); gl.uniform1f(canvasP.at.dim, shown * 0.22); gl.uniform1f(canvasP.at.ready, t?.tex ? t.ready : 0);
-          box(canvasP, item.x, item.y, THICK / 2 + item.lift * 2.5, item.w, item.h, THICK);
+          box(canvasP, item.x, item.y, THICK / 2 + item.lift * 3.5, item.w, item.h, THICK);
         }
       }
       setView(main, mirror);
@@ -482,7 +495,7 @@
       gl.uniform2f(main.at.res, canvas.width, canvas.height);
       gl.uniform2f(main.at.sway, sway[0] * calm, sway[1] * calm);
       gl.uniform1f(main.at.time, time); gl.uniform1f(main.at.open, smooth(0.04, 0.3, s)); gl.uniform1f(main.at.shown, shown);
-      box(main, 0, 0, THICK / 2, TALL * SCENE.ratio, TALL, THICK, s > 0 ? 30 : 6);
+      box(main, 0, 0, THICK / 2 + first.lift * 3.5, TALL * SCENE.ratio, TALL, THICK, s > 0 ? 30 : 6);
     }
 
     gl.bindVertexArray(flat);
