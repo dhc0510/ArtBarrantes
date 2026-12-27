@@ -1,9 +1,11 @@
-// Vista local de la página. Uso: node herramientas/servidor-local.cjs [puerto]
+// Vista local de la página. Uso: node herramientas/servidor-local.cjs [puerto] [dirección]
+// Para verla en el celular, indicar la dirección wifi de la compu, por ejemplo 192.168.1.11.
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const root = path.join(__dirname, "..");
 const port = Number(process.argv[2]) || 4180;
+const host = process.argv[3] || "127.0.0.1";
 const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg" };
 http.createServer((req, res) => {
   let name;
@@ -13,4 +15,4 @@ http.createServer((req, res) => {
   if (!file.startsWith(root + path.sep) || !type || !fs.existsSync(file)) { res.writeHead(404).end("No encontrado"); return; }
   res.writeHead(200, { "Content-Type": type, "Cache-Control": "no-cache" });
   fs.createReadStream(file).pipe(res);
-}).listen(port, "127.0.0.1", () => console.log(`Art.Barrantes en http://localhost:${port}`));
+}).listen(port, host, () => console.log(`Art.Barrantes en http://${host}:${port}`));
