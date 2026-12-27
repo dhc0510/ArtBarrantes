@@ -22,10 +22,6 @@ document.addEventListener("DOMContentLoaded", () => {
   addEventListener("resize", arrows);
   arrows();
 
-  const hero = $(".hero .carve");
-  hero.dataset.edge = matchMedia("(max-width: 860px)").matches ? "bottom" : "left";
-  createCarving(hero, { focus: [0.62, 0.2], ragged: 0.3 });
-
   // Taller: el visitante talla con el cursor o el dedo.
   const box = $("#studio");
   const img = box.querySelector("img");

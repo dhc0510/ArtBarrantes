@@ -100,8 +100,9 @@ const AB = (() => {
 
     const head = document.querySelector(".head");
     let last = scrollY;
+    const intro = document.querySelector(".journey");
     const onScroll = () => {
-      head.classList.toggle("is-solid", scrollY > innerHeight * 0.7);
+      head.classList.toggle("is-solid", scrollY > (intro ? intro.offsetHeight - 80 : 0));
       if (Math.abs(scrollY - last) < 6) return;
       head.classList.toggle("is-away", scrollY > last && scrollY > 200);
       last = scrollY;
