@@ -1,0 +1,71 @@
+name: Publicar
+
+# Unir un cambio en main lo publica en www.artbarrantes.com. Otras ramas no publican nada.
+# GitHub solo prueba y aprueba; el servidor es quien busca lo aprobado y lo publica.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'herramientas/**']
+  workflow_dispatch:
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    name: Pruebas
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: El código se puede leer
+        run: for archivo in *.js; do node --check "$archivo"; done
+      - name: Las páginas y sus archivos existen
+        run: |
+          faltan=0
+          for pagina in index.html selectedCategory.html selectedProduct.html; do
+            test -s "$pagina" || { echo "::error::Falta $pagina"; faltan=1; continue; }
+            for archivo in $(grep -oE '(src|href)="[^"#?:]+\.(js|css|svg|png|jpe?g|webp|avif|ico)"' "$pagina" | cut -d'"' -f2 | sort -u); do
+              test -s "./${archivo#/}" || { echo "::error::$pagina usa $archivo, que no existe"; faltan=1; }
+            done
+          done
+          exit "$faltan"
+
+  aprobar:
+    name: Aprobar para el servidor
+    needs: pruebas
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      # Sin --force: volver a correr una ejecución vieja no puede publicar una versión vieja.
+      - name: Mover la rama "publicar" a esta versión
+        run: git push origin "HEAD:refs/heads/publicar"
+
+  comprobar:
+    name: Comprobar la página real
+    needs: aprobar
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Esperar a que se vea la versión nueva
+        run: |
+          for intento in $(seq 1 80); do
+            version=$(curl -fsS --max-time 20 "https://www.artbarrantes.com/version.txt?$intento" 2>/dev/null || true)
+            if [ "$version" = "$GITHUB_SHA" ] && curl -fsS --max-time 20 -o /dev/null "https://www.artbarrantes.com/"; then
+              echo "En línea: $GITHUB_SHA"; exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::No se publicó. Sigue en línea la versión anterior (${version:-sin dato}). El motivo está en el servidor: journalctl -u publicar@artbarrantes"
+          exit 1
