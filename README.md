@@ -25,3 +25,7 @@ La sala usa las medidas de `artworks-data.js`. Las obras que cuelgan y su lugar 
 ## Filtros de la galería
 
 Salen solos de `artworks-data.js`: técnica, edición, tamaño, formato, precio, año y disponibilidad. Una obra nueva aparece en ellos sin tocar código. Los rangos de precio están en `PRICES`, en `galeria.js`. El ancho y el alto se deducen de la medida y de la forma de la foto.
+
+## Publicar
+
+Unir un cambio en `main` lo publica en https://www.artbarrantes.com; otras ramas no publican nada. GitHub revisa los archivos y el servidor pone la versión en línea, la comprueba y vuelve a la anterior si algo falla. `https://www.artbarrantes.com/version.txt` dice qué versión está en línea. Se frena un cambio que quite una página o le pida a Google que no muestre la portada.
