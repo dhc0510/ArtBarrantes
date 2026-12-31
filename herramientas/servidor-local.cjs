@@ -6,7 +6,7 @@ const path = require("path");
 const root = path.join(__dirname, "..");
 const port = Number(process.argv[2]) || 4180;
 const host = process.argv[3] || "127.0.0.1";
-const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg" };
+const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2" };
 http.createServer((req, res) => {
   let name;
   try { name = decodeURIComponent(new URL(req.url, "http://x").pathname); } catch { name = "/"; }

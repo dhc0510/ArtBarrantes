@@ -23,20 +23,23 @@ document.addEventListener("DOMContentLoaded", () => {
     .filter(([, value]) => value).map(([key, value]) => `<div><dt>${key}</dt><dd>${esc(value)}</dd></div>`).join("");
   $("ask").href = whatsapp(`Hola, Lorena. Me interesa la obra "${label(work)}", ${work.dimensions}, ${price(work)}. ¿Está disponible?`);
   $("save").dataset.save = work.slug;
+  $("zoomOpen").style.setProperty("--r", work.ratio);
   $("zoomOpen").innerHTML = picture(work, "(max-width: 860px) 90vw, 55vw", 'fetchpriority="high"');
 
   // La obra a escala: el lado mayor de la imagen equivale a la medida mayor. El banco mide 150 cm.
   const long = Math.max(...work.dimensions.match(/\d+/g).map(Number));
   const h = work.ratio > 1 ? long / work.ratio : long;
   const w = h * work.ratio;
-  $("room").innerHTML = `<svg viewBox="0 0 230 200" role="img" aria-label="${esc(work.title)} a escala sobre un banco de 150 cm">
+  // Se dibuja al abrirla: su foto no compite con la principal.
+  const drawRoom = () => { $("room").innerHTML = `<svg viewBox="0 0 230 200" role="img" aria-label="${esc(work.title)} a escala sobre un banco de 150 cm">
     
     <rect x="${115 - w / 2 + 1.2}" y="${82 - h / 2 + 2}" width="${w}" height="${h}" fill="#0002"/>
     <image href="${src(work, 960)}" x="${115 - w / 2}" y="${82 - h / 2}" width="${w}" height="${h}"/>
     <ellipse cx="115" cy="186" rx="80" ry="4" fill="#0002"/>
     <rect x="40" y="140" width="150" height="7" fill="#1c1a19"/><rect x="50" y="147" width="5" height="39" fill="#1c1a19"/><rect x="175" y="147" width="5" height="39" fill="#1c1a19"/>
-  </svg><p>Banco de 150 cm como referencia. Tamaño aproximado.</p>`;
+  </svg><p>Banco de 150 cm como referencia. Tamaño aproximado.</p>`; };
   const view = (wall) => {
+    if (wall && !$("room").innerHTML) drawRoom();
     $("zoomOpen").hidden = wall; $("room").hidden = !wall;
     $("tabWork").setAttribute("aria-pressed", !wall); $("tabWall").setAttribute("aria-pressed", wall);
   };

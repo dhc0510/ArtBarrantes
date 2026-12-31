@@ -11,8 +11,8 @@
   const note = root.querySelector(".opening__room");
   const spots = root.querySelector(".opening__spots");
   const plain = () => root.classList.add("is-plain");
-  const gl = !matchMedia("(prefers-reduced-motion: reduce)").matches &&
-    canvas.getContext("webgl2", { alpha: false, antialias: true, depth: true, powerPreference: "high-performance" });
+  // La comprobación del equipo está en index.html, junto a la obra, para no esperar a este archivo.
+  const gl = root.gl;
   if (!gl) return plain();
 
   // u, v: fracción de la lámina. Las medidas del avión, fracción de su alto.

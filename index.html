@@ -20,12 +20,9 @@
   <link rel="icon" href="imgs/icono.png" type="image/png">
   <link rel="apple-touch-icon" href="imgs/icono.png">
   <script>document.documentElement.classList.add("js")</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Piazzolla:opsz,wght@8..30,700..900&display=swap">
+  <link rel="preload" as="font" type="font/woff2" href="fuentes/piazzolla.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fuentes/alegreya-sans-400.woff2" crossorigin>
   <link rel="stylesheet" href="estilos.css">
-  <link rel="preload" as="image" href="imgs/entrada/nino.webp">
-  <link rel="preload" as="image" href="imgs/entrada/avion.webp">
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"ArtGallery","name":"Art.Barrantes","url":"https://www.artbarrantes.com/","image":"https://www.artbarrantes.com/imgs/compartir.jpg","description":"Obra gráfica original de Lorena Barrantes Elizondo.","founder":{"@type":"Person","name":"Lorena Barrantes Elizondo","nationality":"Costa Rica"},"sameAs":["https://www.instagram.com/art.barrantes.lorena","https://www.facebook.com/lorenArtista","https://www.tiktok.com/@art.barrantes.lorena"]}
   </script>
@@ -47,8 +44,19 @@
   <main id="contenido">
     <section class="opening dark">
       <div class="opening__stage">
-      <img class="opening__still" src="imgs/obras/memorias-de-la-ninez-2017-960.webp" width="1125" height="1695" alt="Memorias de la niñez, xilografía de 2017: un niño de rodillas alza las manos hacia un avión de papel rojo" loading="lazy">
+      <img class="opening__still" src="imgs/obras/memorias-de-la-ninez-2017-960.webp" srcset="imgs/obras/memorias-de-la-ninez-2017-720.webp 720w, imgs/obras/memorias-de-la-ninez-2017-960.webp 960w" sizes="(max-width: 860px) 100vw, 54vw" width="1125" height="1695" alt="Memorias de la niñez, xilografía de 2017: un niño de rodillas alza las manos hacia un avión de papel rojo" loading="lazy">
       <canvas aria-hidden="true"></canvas>
+      <script>
+        // La entrada en 3D es para equipos con tarjeta gráfica. En los demás se muestra la obra quieta desde el primer momento.
+        (() => {
+          const root = document.querySelector(".opening"), still = root.querySelector("img"), canvas = root.querySelector("canvas");
+          const gl = !matchMedia("(prefers-reduced-motion: reduce)").matches && canvas.getContext("webgl2", { alpha: false, antialias: true, depth: true, powerPreference: "high-performance", failIfMajorPerformanceCaveat: true });
+          const name = gl && gl.getExtension("WEBGL_debug_renderer_info");
+          if (gl && !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(name ? name.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) { root.gl = gl; return; }
+          root.classList.add("is-plain");
+          still.fetchPriority = "high"; still.loading = "eager";
+        })();
+      </script>
       <div class="opening__copy">
         <h1>Memorias<br>de la niñez</h1>
         <p class="lead">Xilografías y cromoxilografías originales de la artista costarricense Lorena Barrantes Elizondo.</p>
@@ -94,7 +102,7 @@
         </div>
       </div>
       <div>
-        <div class="carve" id="studio"><img alt="" width="960" height="1200"><canvas aria-hidden="true"></canvas></div>
+        <div class="carve" id="studio"><img alt="" loading="lazy" width="960" height="1200"><canvas aria-hidden="true"></canvas></div>
         <div class="studio__acts"><p id="studioNote" aria-live="polite"></p><button class="btn btn--line" type="button" id="studioAll">Descubrir</button><button class="btn" type="button" id="studioNext">Otra obra</button></div>
       </div>
     </section>
