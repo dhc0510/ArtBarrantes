@@ -95,7 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function render(first) {
     const list = find();
     if (sorters[state.orden]) list.sort((a, b) => sorters[state.orden](a, b) || a.index - b.index);
-    $("hang").innerHTML = list.map(({ work }) => card(work, "(max-width: 640px) 46vw, (max-width: 1100px) 30vw, 22vw", "li")).join("");
+    $("hang").innerHTML = list.map(({ work }, i) => card(work, "(max-width: 640px) 46vw, (max-width: 1100px) 30vw, 22vw", "li", i < 2 ? 'fetchpriority="high"' : undefined)).join("");
     $("count").innerHTML = list.length === items.length ? total(list.length) : `${list.length} de ${items.length}<span> obras</span>`;
     $("empty").hidden = list.length > 0;
 

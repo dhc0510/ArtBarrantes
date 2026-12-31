@@ -18,7 +18,7 @@ Abrir `index.html` con doble clic, o `node herramientas/servidor-local.cjs` y en
 
 ## Entrada animada
 
-`entrada.js` usa WebGL del propio navegador, sin librerías ni servidor. Si no está disponible, si se abre con doble clic o si la persona pidió menos movimiento, se muestra la obra quieta. Las capas de `imgs/entrada/` se regeneran con `node herramientas/preparar-entrada.cjs [ruta de sharp]`. Versiones anteriores: etiquetas `propuesta-1` y `entrada-con-recorrido`.
+`entrada.js` usa WebGL del propio navegador, sin librerías ni servidor. Si el equipo no tiene tarjeta gráfica, si WebGL no está disponible, si se abre con doble clic o si la persona pidió menos movimiento, se muestra la obra quieta. Las capas de `imgs/entrada/` se regeneran con `node herramientas/preparar-entrada.cjs [ruta de sharp]`. Versiones anteriores: etiquetas `propuesta-1` y `entrada-con-recorrido`.
 
 La sala usa las medidas de `artworks-data.js`. Las obras que cuelgan y su lugar en la pared están en `HANG`, en `entrada.js`: una para pantallas altas y otra para anchas.
 

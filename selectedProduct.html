@@ -20,10 +20,20 @@
   <link rel="icon" href="imgs/icono.png" type="image/png">
   <link rel="apple-touch-icon" href="imgs/icono.png">
   <script>document.documentElement.classList.add("js")</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Piazzolla:opsz,wght@8..30,700..900&display=swap">
+  <link rel="preload" as="font" type="font/woff2" href="fuentes/piazzolla.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fuentes/alegreya-sans-400.woff2" crossorigin>
   <link rel="stylesheet" href="estilos.css">
+  <script>
+    // La foto de la obra se pide de una vez, sin esperar a los demás archivos.
+    (() => {
+      const slug = new URLSearchParams(location.search).get("slug");
+      if (!/^[a-z0-9-]+$/.test(slug || "")) return;
+      const link = Object.assign(document.createElement("link"), { rel: "preload", as: "image", fetchPriority: "high" });
+      link.imageSizes = "(max-width: 860px) 90vw, 55vw";
+      link.imageSrcset = [480, 720, 960].map((w) => `imgs/obras/${slug}-${w}.webp ${w}w`).join(", ");
+      document.head.append(link);
+    })();
+  </script>
   <script type="application/ld+json" id="data">{}</script>
 </head>
 <body class="detail">

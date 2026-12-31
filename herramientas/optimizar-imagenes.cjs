@@ -31,9 +31,9 @@ const better = {
       width: Math.floor((r - l) * meta.width), height: Math.floor((b - t) * meta.height)
     };
     sizes[slug] = [box.width, box.height];
-    for (const w of [480, 960, 1600]) {
+    for (const w of [480, 720, 960, 1600]) {
       await sharp(src).extract(box).resize({ width: w, withoutEnlargement: true })
-        .webp({ quality: w === 480 ? 76 : 80 }).toFile(path.join(out, `${slug}-${w}.webp`));
+        .webp({ quality: { 480: 76, 720: 64 }[w] || 80 }).toFile(path.join(out, `${slug}-${w}.webp`));
     }
   }
   fs.writeFileSync(path.join(root, "obras-imagenes.js"),

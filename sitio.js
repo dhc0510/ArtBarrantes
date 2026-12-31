@@ -17,14 +17,14 @@ const AB = (() => {
   const ICONS = { save: icon("M6 3h12v18l-6-5-6 5z"), close: icon("M5 5l14 14M19 5L5 19") };
 
   const picture = (work, sizes, attrs = 'loading="lazy"') => {
-    const widths = [480, 960, 1600].filter((s, i, all) => i === 0 || all[i - 1] < work.w);
+    const widths = [480, 720, 960, 1600].filter((s, i, all) => i === 0 || all[i - 1] < work.w);
     const set = widths.map((s) => `${src(work, s)} ${Math.min(s, work.w)}w`).join(", ");
     return `<img src="${src(work, 960)}" srcset="${set}" sizes="${sizes}" width="${work.w}" height="${work.h}" alt="${esc(`${work.title}, ${work.technique.toLowerCase()} de ${work.artist}`)}" decoding="async" ${attrs}>`;
   };
-  const card = (work, sizes, tag = "article") => `
+  const card = (work, sizes, tag = "article", attrs) => `
     <${tag} class="work${work.ratio > 1.15 ? " wide" : ""}" style="--r:${work.ratio.toFixed(4)}">
       <a href="${href(work)}">
-        <span class="work__img">${picture(work, sizes)}</span>
+        <span class="work__img">${picture(work, sizes, attrs)}</span>
         <span class="work__cap"><h3>${esc(work.title)}</h3>
         <span>${esc([work.style, year(work)].filter(Boolean).join(", "))}<br><b>${price(work)}</b></span></span>
       </a>
