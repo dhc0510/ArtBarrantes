@@ -232,6 +232,8 @@ body:has(.head.is-away) .tools { top: 0; }
 .filt footer .btn:disabled { opacity: .4; pointer-events: none; }
 .gal { padding: 30px var(--gutter) var(--band); }
 .count { color: var(--mute); }
+/* Mientras llegan las obras se reserva su sitio: así el contacto no salta. */
+.hang:empty { min-height: 100vh; }
 .hang { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(44px, 5vw, 84px) clamp(20px, 3vw, 52px); margin-top: 34px; grid-auto-flow: dense; }
 .hang .work { display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0; }
 .hang .work a { display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0; }
